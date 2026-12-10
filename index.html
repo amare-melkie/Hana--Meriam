@@ -6,72 +6,576 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Hana Mariyam Kindergarten & Primary School (KG – Grade 6), Sonso. Nurturing Hearts, Building Futures." />
     <title>Hana Mariyam School | KG – Grade 6 | Sonso</title>
+    <!-- React & Babel via CDN -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f9fbf9; color: #1e2e1e; line-height: 1.6; }
-      #root { min-height: 100vh; }
-      .app { display: flex; flex-direction: column; min-height: 100vh; }
-      .main-content { flex: 1; padding: 2rem 1rem; max-width: 1200px; margin: 0 auto; width: 100%; }
-      .navbar { background: #1b5e20; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 4px 12px rgba(0,0,0,.08); position: sticky; top: 0; z-index: 100; }
-      .nav-brand { display: flex; align-items: center; gap: .75rem; color: #ffd54f; font-weight: 700; font-size: 1.4rem; text-decoration: none; letter-spacing: .5px; }
-      .nav-brand span { font-size: 2rem; }
-      .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
-      .nav-links button { background: none; border: none; color: #e8f5e9; font-size: 1rem; font-weight: 600; cursor: pointer; padding: .4rem .2rem; border-bottom: 2px solid transparent; transition: all .2s; }
-      .nav-links button:hover, .nav-links button.active { color: #ffd54f; border-bottom-color: #ffd54f; }
-      .hamburger { display: none; background: none; border: none; color: #ffd54f; font-size: 1.8rem; cursor: pointer; }
-      .hero { background: linear-gradient(135deg,#1b5e20 0%,#2e7d32 100%); border-radius: 24px; padding: 3rem 2.5rem; color: white; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; }
-      .hero-text h1 { font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: .5rem; color: #ffd54f; }
-      .hero-text h2 { font-size: 1.3rem; font-weight: 500; margin-bottom: 1.5rem; color: #e8f5e9; }
-      .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
-      .btn { padding: .8rem 2rem; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; border: none; transition: transform .15s, box-shadow .15s; }
-      .btn-primary { background: #ffd54f; color: #1b5e20; }
-      .btn-outline { background: transparent; color: white; border: 2px solid #ffd54f; }
-      .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.2); }
-      .hero-image { font-size: 6rem; line-height: 1; }
-      .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-      .stat-card { background: white; padding: 1.8rem 1rem; border-radius: 18px; text-align: center; box-shadow: 0 6px 18px rgba(27,94,32,.08); border-bottom: 4px solid #ffd54f; }
-      .stat-card h3 { font-size: 2rem; color: #1b5e20; font-weight: 800; }
-      .stat-card p { color: #4a6b4a; font-weight: 600; }
-      .section-title { font-size: 2rem; color: #1b5e20; margin-bottom: .5rem; font-weight: 800; }
-      .section-sub { color: #5a7a5a; margin-bottom: 2rem; font-size: 1.1rem; }
-      .cards-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 2rem; margin-bottom: 3rem; }
-      .card { background: white; border-radius: 20px; padding: 2rem 1.5rem; box-shadow: 0 8px 24px rgba(0,0,0,.06); transition: transform .2s; border-top: 6px solid #ffd54f; }
-      .card:hover { transform: translateY(-4px); }
-      .card-emoji { font-size: 3rem; margin-bottom: .8rem; }
-      .card h3 { color: #1b5e20; font-size: 1.4rem; margin-bottom: .5rem; }
-      .card p { color: #4a5a4a; margin-bottom: 1rem; }
-      .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-      .tag { background: #e8f5e9; color: #1b5e20; padding: .3rem .9rem; border-radius: 50px; font-size: .85rem; font-weight: 600; }
-      .form-card { background: white; border-radius: 24px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,.08); max-width: 700px; }
-      .form-group { margin-bottom: 1.4rem; }
-      .form-group label { display: block; font-weight: 700; margin-bottom: .4rem; color: #1b5e20; }
-      .form-group input, .form-group textarea { width: 100%; padding: .85rem 1rem; border: 2px solid #c8e6c9; border-radius: 12px; font-size: 1rem; transition: border .2s; font-family: inherit; }
-      .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #2e7d32; box-shadow: 0 0 0 3px rgba(46,125,50,.15); }
-      .success-msg { background: #e8f5e9; color: #1b5e20; padding: 1rem; border-radius: 12px; font-weight: 700; border-left: 6px solid #2e7d32; margin-top: 1.5rem; }
-      .contact-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 2rem; margin-bottom: 3rem; }
-      .contact-item { background: white; padding: 1.8rem 1.5rem; border-radius: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.06); border-left: 6px solid #ffd54f; }
-      .contact-item .icon { font-size: 2rem; margin-bottom: .5rem; }
-      .contact-item h4 { color: #1b5e20; margin-bottom: .3rem; }
-      .contact-item p { color: #4a5a4a; }
-      .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1.5rem; margin-bottom: 2rem; }
-      .gallery-item { background: white; border-radius: 18px; padding: 1.5rem; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.06); transition: transform .2s; }
-      .gallery-item:hover { transform: scale(1.03); }
-      .gallery-item .emoji { font-size: 3.5rem; margin-bottom: .5rem; }
-      .gallery-item p { font-weight: 700; color: #1b5e20; }
-      .footer { background: #1b5e20; color: #e8f5e9; text-align: center; padding: 2rem 1rem; margin-top: 3rem; font-size: .95rem; }
-      .footer strong { color: #ffd54f; }
-      @media (max-width:768px) {
-        .navbar { padding: 1rem; }
-        .nav-links { display: none; width: 100%; flex-direction: column; gap: .8rem; padding-top: 1rem; }
-        .nav-links.open { display: flex; }
-        .hamburger { display: block; }
-        .hero { padding: 2rem 1.5rem; text-align: center; }
-        .hero-text h1 { font-size: 2rem; }
-        .hero-image { font-size: 4rem; }
-        .main-content { padding: 1.5rem 1rem; }
+      /* ---------- Theme Variables ---------- */
+      :root {
+        --black: #0a0a0c;
+        --black-2: #0f0f13;
+        --surface: #141419;
+        --surface-2: #1d1d25;
+        --line: #2b2b36;
+        --gold: #f5b301;
+        --gold-soft: #ffd766;
+        --coral: #ff6b6b;
+        --teal: #2ec4b6;
+        --violet: #9b7bff;
+        --sky: #4dabf7;
+        --text: #f1f1f6;
+        --muted: #a3a3b4;
+      }
+
+      /* ---------- Global ---------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--black);
+        background-image:
+          radial-gradient(900px 500px at 85% -10%, rgba(245, 179, 1, 0.10), transparent 60%),
+          radial-gradient(700px 500px at 0% 100%, rgba(155, 123, 255, 0.08), transparent 60%);
+        background-attachment: fixed;
+        color: var(--text);
+        line-height: 1.6;
+      }
+      #root {
+        min-height: 100vh;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .main-content {
+        flex: 1;
+        padding: 2.5rem 1.25rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      /* ---------- Announcement Bar ---------- */
+      .announcement {
+        background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+        color: #111;
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.92rem;
+        padding: 0.55rem 1rem;
+        letter-spacing: 0.3px;
+      }
+      .announcement span {
+        opacity: 0.85;
+        font-weight: 600;
+      }
+
+      /* ---------- Navbar ---------- */
+      .navbar {
+        background: rgba(10, 10, 12, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--gold);
+        font-weight: 800;
+        font-size: 1.35rem;
+        letter-spacing: 0.4px;
+      }
+      .nav-brand span {
+        font-size: 1.9rem;
+        filter: drop-shadow(0 0 10px rgba(245, 179, 1, 0.45));
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.6rem;
+        list-style: none;
+        flex-wrap: wrap;
+      }
+      .nav-links button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0.4rem 0.1rem;
+        border-bottom: 2px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+      }
+      .nav-links button:hover,
+      .nav-links button.active {
+        color: var(--gold);
+        border-bottom-color: var(--gold);
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--gold);
+        font-size: 1.5rem;
+        padding: 0.15rem 0.7rem;
+        cursor: pointer;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(600px 300px at 90% 10%, rgba(245, 179, 1, 0.18), transparent 65%),
+          linear-gradient(135deg, #101014 0%, #1a1a22 100%);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        padding: 3.25rem 2.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 2.75rem;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .hero-badge {
+        display: inline-block;
+        background: rgba(245, 179, 1, 0.14);
+        border: 1px solid rgba(245, 179, 1, 0.4);
+        color: var(--gold-soft);
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        margin-bottom: 1.1rem;
+        letter-spacing: 0.4px;
+      }
+      .hero-text h1 {
+        font-size: 2.75rem;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+        background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-text h2 {
+        font-size: 1.15rem;
+        font-weight: 500;
+        margin-bottom: 1.75rem;
+        color: var(--muted);
+        max-width: 30rem;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .hero-image {
+        font-size: 7rem;
+        line-height: 1;
+        filter: drop-shadow(0 0 30px rgba(245, 179, 1, 0.35));
+      }
+      .btn {
+        padding: 0.85rem 2.1rem;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
+        letter-spacing: 0.3px;
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+        color: #111;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(245, 179, 1, 0.35);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--gold);
+        border-color: rgba(245, 179, 1, 0.55);
+      }
+      .btn-outline:hover {
+        background: rgba(245, 179, 1, 0.1);
+        transform: translateY(-2px);
+      }
+
+      /* ---------- Stats ---------- */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3.25rem;
+      }
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.9rem 1rem;
+        text-align: center;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .stat-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(245, 179, 1, 0.45);
+      }
+      .stat-card h3 {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--gold);
+        letter-spacing: 0.5px;
+      }
+      .stat-card p {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      /* ---------- Section Titles ---------- */
+      .section-title {
+        font-size: 2rem;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 64px;
+        height: 4px;
+        border-radius: 4px;
+        margin-top: 0.6rem;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+      .section-sub {
+        color: var(--muted);
+        margin: 1rem 0 2rem;
+        font-size: 1.05rem;
+      }
+
+      /* ---------- Cards & Accent Colors ---------- */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.85rem;
+        margin-bottom: 3.25rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 5px solid var(--gold);
+        border-radius: 20px;
+        padding: 2rem 1.6rem;
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      }
+      .card-emoji {
+        font-size: 2.6rem;
+        margin-bottom: 0.9rem;
+        line-height: 1;
+      }
+      .card h3 {
+        color: var(--text);
+        font-size: 1.3rem;
+        margin-bottom: 0.55rem;
+      }
+      .card p {
+        color: var(--muted);
+        margin-bottom: 0.6rem;
+      }
+
+      /* Accent variants */
+      .acc-gold { border-top-color: var(--gold); }
+      .acc-coral { border-top-color: var(--coral); }
+      .acc-teal { border-top-color: var(--teal); }
+      .acc-violet { border-top-color: var(--violet); }
+      .acc-sky { border-top-color: var(--sky); }
+
+      .acc-gold .card-emoji,
+      .acc-gold h3 { color: var(--gold-soft); }
+      .acc-coral .card-emoji,
+      .acc-coral h3 { color: var(--coral); }
+      .acc-teal .card-emoji,
+      .acc-teal h3 { color: var(--teal); }
+      .acc-violet .card-emoji,
+      .acc-violet h3 { color: var(--violet); }
+      .acc-sky .card-emoji,
+      .acc-sky h3 { color: var(--sky); }
+
+      .acc-coral:hover { box-shadow: 0 18px 40px rgba(255, 107, 107, 0.22); }
+      .acc-teal:hover { box-shadow: 0 18px 40px rgba(46, 196, 182, 0.22); }
+      .acc-violet:hover { box-shadow: 0 18px 40px rgba(155, 123, 255, 0.22); }
+      .acc-sky:hover { box-shadow: 0 18px 40px rgba(77, 171, 247, 0.22); }
+      .acc-gold:hover { box-shadow: 0 18px 40px rgba(245, 179, 1, 0.22); }
+
+      /* ---------- Tags ---------- */
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.1rem;
+      }
+      .tag {
+        background: rgba(245, 179, 1, 0.1);
+        color: var(--gold-soft);
+        border: 1px solid rgba(245, 179, 1, 0.28);
+        padding: 0.28rem 0.85rem;
+        border-radius: 50px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      /* ---------- Why Choose Us Strip ---------- */
+      .why-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3.25rem;
+      }
+      .why-item {
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.6rem 1.4rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .why-item .why-icon {
+        font-size: 1.9rem;
+        line-height: 1;
+      }
+      .why-item h4 {
+        color: var(--gold-soft);
+        font-size: 1.05rem;
+        margin-bottom: 0.2rem;
+      }
+      .why-item p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      /* ---------- Forms ---------- */
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 2.5rem;
+        max-width: 720px;
+      }
+      .form-group {
+        margin-bottom: 1.4rem;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+        color: var(--gold-soft);
+        font-size: 0.95rem;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        background: var(--black-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font-size: 1rem;
+        color: var(--text);
+        font-family: inherit;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: #6e6e80;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.18);
+      }
+      .success-msg {
+        background: rgba(46, 196, 182, 0.1);
+        color: #7ff0e4;
+        padding: 1rem 1.15rem;
+        border-radius: 12px;
+        font-weight: 700;
+        border-left: 5px solid var(--teal);
+        margin-top: 1.5rem;
+      }
+
+      /* ---------- Contact Info ---------- */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.6rem;
+        margin-bottom: 3.25rem;
+      }
+      .contact-item {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--gold);
+        border-radius: 18px;
+        padding: 1.8rem 1.5rem;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .contact-item:hover {
+        transform: translateY(-4px);
+      }
+      .contact-item:nth-child(2) { border-left-color: var(--coral); }
+      .contact-item:nth-child(3) { border-left-color: var(--teal); }
+      .contact-item:nth-child(4) { border-left-color: var(--violet); }
+      .contact-item .icon {
+        font-size: 1.9rem;
+        margin-bottom: 0.5rem;
+      }
+      .contact-item h4 {
+        color: var(--text);
+        margin-bottom: 0.3rem;
+        font-size: 1.05rem;
+      }
+      .contact-item p {
+        color: var(--muted);
+        word-break: break-word;
+      }
+
+      /* ---------- Gallery ---------- */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+      .gallery-item {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.8rem 1.2rem;
+        text-align: center;
+        transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+      .gallery-item:hover {
+        transform: scale(1.03);
+        border-color: rgba(245, 179, 1, 0.5);
+        box-shadow: 0 14px 34px rgba(245, 179, 1, 0.14);
+      }
+      .gallery-item .emoji {
+        font-size: 3.2rem;
+        margin-bottom: 0.6rem;
+        line-height: 1;
+      }
+      .gallery-item p {
+        font-weight: 700;
+        color: var(--gold-soft);
+        font-size: 0.95rem;
+      }
+
+      /* ---------- Footer ---------- */
+      .footer {
+        background: #07070a;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        text-align: center;
+        padding: 2.25rem 1rem;
+        margin-top: 3.5rem;
+        font-size: 0.95rem;
+      }
+      .footer strong {
+        color: var(--gold);
+      }
+      .footer .footer-contact {
+        margin-top: 0.4rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 820px) {
+        .navbar {
+          padding: 0.9rem 1.1rem;
+        }
+        .nav-links {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          gap: 0.6rem;
+          padding-top: 1rem;
+          border-top: 1px solid var(--line);
+          margin-top: 0.9rem;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links button {
+          text-align: left;
+          padding: 0.5rem 0.2rem;
+          border-bottom: none;
+        }
+        .nav-links button.active {
+          border-bottom: none;
+          color: var(--gold);
+        }
+        .hamburger {
+          display: block;
+        }
+        .hero {
+          padding: 2.25rem 1.5rem;
+          text-align: center;
+          justify-content: center;
+        }
+        .hero-text h1 {
+          font-size: 2rem;
+        }
+        .hero-text h2 {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .hero-buttons {
+          justify-content: center;
+        }
+        .hero-image {
+          font-size: 4.5rem;
+        }
+        .main-content {
+          padding: 1.75rem 1rem;
+        }
+        .form-card {
+          padding: 1.6rem 1.2rem;
+        }
+        .section-title {
+          font-size: 1.65rem;
+        }
       }
     </style>
   </head>
@@ -79,133 +583,572 @@
     <div id="root"></div>
     <script type="text/babel">
       const { useState, useEffect } = React;
+
+      // ---------- Constants ----------
       const PHONE = "0948141618";
       const EMAIL = "amaremelkie141@gmail.com";
+      const ACCENTS = ["gold", "coral", "teal", "violet", "sky"];
+
       const navItems = [
-        { id: "home", label: "Home" }, { id: "academics", label: "Academics" },
-        { id: "admissions", label: "Admissions" }, { id: "gallery", label: "Gallery" },
-        { id: "contact", label: "Contact" }
+        { id: "home", label: "Home" },
+        { id: "academics", label: "Academics" },
+        { id: "admissions", label: "Admissions" },
+        { id: "gallery", label: "Gallery" },
+        { id: "contact", label: "Contact" },
       ];
+
       const stats = [
-        { value: "320+", label: "Students Enrolled" }, { value: "18", label: "Qualified Teachers" },
-        { value: "15+", label: "Years of Service" }, { value: "98%", label: "Parent Satisfaction" }
+        { value: "320+", label: "Students Enrolled" },
+        { value: "18", label: "Qualified Teachers" },
+        { value: "15+", label: "Years of Service" },
+        { value: "98%", label: "Parent Satisfaction" },
       ];
+
       const programs = [
-        { emoji: "🌱", title: "Kindergarten (KG 1–3)", desc: "Play-based learning, early literacy, numeracy, and social skills in a warm, safe environment.", tags: ["Play-Based", "Phonics", "Arts & Crafts", "Social Skills"] },
-        { emoji: "📖", title: "Lower Primary (Grades 1–3)", desc: "Strong foundations in reading, writing, mathematics, and science with creative activities.", tags: ["Reading", "Mathematics", "Science", "Creative Arts"] },
-        { emoji: "🔬", title: "Upper Primary (Grades 4–6)", desc: "Critical thinking, project-based learning, and preparation for national exams.", tags: ["Critical Thinking", "Projects", "Exam Prep", "ICT"] }
+        {
+          emoji: "🌱",
+          title: "Kindergarten (KG 1–3)",
+          desc: "Play-based learning, early literacy, numeracy, and social skills in a warm, safe environment.",
+          tags: ["Play-Based", "Phonics", "Arts & Crafts", "Social Skills"],
+        },
+        {
+          emoji: "📖",
+          title: "Lower Primary (Grades 1–3)",
+          desc: "Strong foundations in reading, writing, mathematics, and science with creative activities.",
+          tags: ["Reading", "Mathematics", "Science", "Creative Arts"],
+        },
+        {
+          emoji: "🔬",
+          title: "Upper Primary (Grades 4–6)",
+          desc: "Critical thinking, project-based learning, and preparation for national exams.",
+          tags: ["Critical Thinking", "Projects", "Exam Prep", "ICT"],
+        },
       ];
+
+      const whyChooseUs = [
+        { icon: "🛡️", title: "Safe & Caring Campus", desc: "Secure grounds, supervised play areas, and a caring team that knows every child by name." },
+        { icon: "👩🏾‍🏫", title: "Qualified Teachers", desc: "Experienced, certified educators dedicated to helping every learner succeed." },
+        { icon: "👨🏾‍👩🏾‍👧🏾", title: "Small Class Sizes", desc: "Individual attention so no child is left behind in the classroom." },
+        { icon: "🌟", title: "Character & Values", desc: "We build respectful, confident, and kind young people ready for the future." },
+      ];
+
       const admissionSteps = [
         { step: "1", title: "Submit Inquiry", desc: "Fill out the online form or visit the school office to express your interest." },
         { step: "2", title: "School Tour", desc: "Schedule a visit to see our classrooms, facilities, and meet our teachers." },
         { step: "3", title: "Application Form", desc: "Complete the official application form and submit required documents." },
-        { step: "4", title: "Enrollment", desc: "Receive your acceptance letter and complete registration to secure your child's place." }
+        { step: "4", title: "Enrollment", desc: "Receive your acceptance letter and complete registration to secure your child's place." },
       ];
+
       const galleryItems = [
-        { emoji: "📚", label: "Reading Corner" }, { emoji: "🎨", label: "Art Class" },
-        { emoji: "⚽", label: "Sports Day" }, { emoji: "🎭", label: "Drama Club" },
-        { emoji: "🔬", label: "Science Lab" }, { emoji: "🎵", label: "Music Room" },
-        { emoji: "🌳", label: "Outdoor Play" }, { emoji: "🏆", label: "Award Ceremony" }
+        { emoji: "📚", label: "Reading Corner" },
+        { emoji: "🎨", label: "Art Class" },
+        { emoji: "⚽", label: "Sports Day" },
+        { emoji: "🎭", label: "Drama Club" },
+        { emoji: "🔬", label: "Science Lab" },
+        { emoji: "🎵", label: "Music Room" },
+        { emoji: "🌳", label: "Outdoor Play" },
+        { emoji: "🏆", label: "Award Ceremony" },
       ];
+
+      const testimonials = [
+        {
+          emoji: "👩🏾",
+          quote: "Hana Mariyam has been a second home for my daughter. The teachers are caring and the environment is so welcoming.",
+          name: "— Mrs. Abebe, Parent of KG 2 Student",
+        },
+        {
+          emoji: "👨🏾",
+          quote: "My son has grown so much in confidence since joining Grade 1. The focus on both academics and character is excellent.",
+          name: "— Mr. Tesfaye, Parent of Grade 1 Student",
+        },
+        {
+          emoji: "👩🏾‍🎓",
+          quote: "The teachers at Hana Mariyam really know how to bring out the best in every child. We are so grateful.",
+          name: "— Mrs. Kebede, Parent of Grade 4 Student",
+        },
+      ];
+
+      // ---------- Components ----------
+      function AnnouncementBar() {
+        return (
+          <div className="announcement">
+            🎉 Admissions Open for 2025/26 — KG to Grade 6 <span>| Call {PHONE}</span>
+          </div>
+        );
+      }
+
       function Navbar({ activePage, setActivePage }) {
         const [menuOpen, setMenuOpen] = useState(false);
-        return <nav className="navbar">
-          <button className="nav-brand" onClick={() => setActivePage("home")} style={{ background: "none", border: "none", cursor: "pointer" }}><span>🎓</span> Hana Mariyam</button>
-          <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button>
-          <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
-            {navItems.map(item => <li key={item.id}><button className={activePage === item.id ? "active" : ""} onClick={() => { setActivePage(item.id); setMenuOpen(false); }}>{item.label}</button></li>)}
-          </ul>
-        </nav>;
+
+        return (
+          <nav className="navbar">
+            <button className="nav-brand" onClick={() => setActivePage("home")}>
+              <span>🎓</span> Hana Mariyam
+            </button>
+            <button
+              className="hamburger"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+            >
+              ☰
+            </button>
+            <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <button
+                    className={activePage === item.id ? "active" : ""}
+                    onClick={() => {
+                      setActivePage(item.id);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        );
       }
+
       function Home({ setActivePage }) {
-        return <div>
-          <section className="hero"><div className="hero-text"><h1>Nurturing Hearts,<br />Building Futures</h1><h2>Hana Mariyam Kindergarten & Primary School — KG to Grade 6, Sonso</h2><div className="hero-buttons"><button className="btn btn-primary" onClick={() => setActivePage("admissions")}>Enroll Now</button><button className="btn btn-outline" onClick={() => setActivePage("academics")}>Our Programs</button></div></div><div className="hero-image">🏫</div></section>
-          <div className="stats-grid">{stats.map((s,i) => <div className="stat-card" key={i}><h3>{s.value}</h3><p>{s.label}</p></div>)}</div>
-          <h2 className="section-title">Our Learning Stages</h2><p className="section-sub">A complete educational journey from early childhood to Grade 6.</p>
-          <div className="cards-grid">{programs.map((p,i) => <div className="card" key={i}><div className="card-emoji">{p.emoji}</div><h3>{p.title}</h3><p>{p.desc}</p><div className="tag-list">{p.tags.map((t,j) => <span className="tag" key={j}>{t}</span>)}</div></div>)}</div>
-          <h2 className="section-title">What Parents Say</h2><p className="section-sub">Real stories from our school community in Sonso.</p>
-          <div className="cards-grid">
-            <div className="card" style={{borderTopColor:"#2e7d32"}}><div className="card-emoji">👩🏾</div><p style={{fontStyle:"italic"}}>"Hana Mariyam has been a second home for my daughter. The teachers are caring and the environment is so welcoming."</p><p style={{fontWeight:"700",marginTop:"1rem"}}>— Mrs. Abebe, Parent of KG 2 Student</p></div>
-            <div className="card" style={{borderTopColor:"#ffd54f"}}><div className="card-emoji">👨🏾</div><p style={{fontStyle:"italic"}}>"My son has grown so much in confidence since joining Grade 1. The focus on both academics and character is excellent."</p><p style={{fontWeight:"700",marginTop:"1rem"}}>— Mr. Tesfaye, Parent of Grade 1 Student</p></div>
-            <div className="card" style={{borderTopColor:"#1b5e20"}}><div className="card-emoji">👩🏾‍🎓</div><p style={{fontStyle:"italic"}}>"The teachers at Hana Mariyam really know how to bring out the best in every child. We are so grateful."</p><p style={{fontWeight:"700",marginTop:"1rem"}}>— Mrs. Kebede, Parent of Grade 4 Student</p></div>
+        return (
+          <div>
+            {/* Hero */}
+            <section className="hero">
+              <div className="hero-text">
+                <div className="hero-badge">🎓 KG – Grade 6 · Sonso, Ethiopia</div>
+                <h1>Nurturing Hearts,<br />Building Futures</h1>
+                <h2>
+                  Hana Mariyam Kindergarten &amp; Primary School — where every child
+                  learns, grows, and shines with confidence.
+                </h2>
+                <div className="hero-buttons">
+                  <button className="btn btn-primary" onClick={() => setActivePage("admissions")}>
+                    Enroll Now
+                  </button>
+                  <button className="btn btn-outline" onClick={() => setActivePage("academics")}>
+                    Our Programs
+                  </button>
+                </div>
+              </div>
+              <div className="hero-image">🏫</div>
+            </section>
+
+            {/* Stats */}
+            <div className="stats-grid">
+              {stats.map((s, i) => (
+                <div className={`stat-card acc-${ACCENTS[i % ACCENTS.length]}`} key={i}>
+                  <h3>{s.value}</h3>
+                  <p>{s.label}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Why families choose us */}
+            <h2 className="section-title">Why Families Choose Us</h2>
+            <p className="section-sub">
+              Parents in Sonso trust Hana Mariyam because we put children first — every single day.
+            </p>
+            <div className="why-strip">
+              {whyChooseUs.map((w, i) => (
+                <div className="why-item" key={i}>
+                  <div className="why-icon">{w.icon}</div>
+                  <div>
+                    <h4>{w.title}</h4>
+                    <p>{w.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Programs */}
+            <h2 className="section-title">Our Learning Stages</h2>
+            <p className="section-sub">
+              A complete educational journey from early childhood to Grade 6.
+            </p>
+            <div className="cards-grid">
+              {programs.map((p, i) => (
+                <div className={`card acc-${ACCENTS[i % ACCENTS.length]}`} key={i}>
+                  <div className="card-emoji">{p.emoji}</div>
+                  <h3>{p.title}</h3>
+                  <p>{p.desc}</p>
+                  <div className="tag-list">
+                    {p.tags.map((t, j) => (
+                      <span className="tag" key={j}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Testimonials */}
+            <h2 className="section-title">What Parents Say</h2>
+            <p className="section-sub">Real stories from our school community in Sonso.</p>
+            <div className="cards-grid">
+              {testimonials.map((t, i) => (
+                <div className={`card acc-${ACCENTS[i % ACCENTS.length]}`} key={i}>
+                  <div className="card-emoji">{t.emoji}</div>
+                  <p style={{ fontStyle: "italic" }}>"{t.quote}"</p>
+                  <p style={{ fontWeight: "700", marginTop: "1rem", color: "var(--text)" }}>
+                    {t.name}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>;
+        );
       }
+
       function Academics() {
-        return <div><h2 className="section-title">Academics</h2><p className="section-sub">A well-rounded curriculum designed to inspire curiosity and a love for learning.</p>
-          <div className="cards-grid">{programs.map((p,i) => <div className="card" key={i}><div className="card-emoji">{p.emoji}</div><h3>{p.title}</h3><p>{p.desc}</p><div className="tag-list">{p.tags.map((t,j) => <span className="tag" key={j}>{t}</span>)}</div></div>)}</div>
-          <h2 className="section-title" style={{marginTop:"2rem"}}>Sample Daily Schedule</h2><p className="section-sub">A balanced day of learning, play, and rest.</p>
-          <div className="cards-grid">
-            <div className="card" style={{borderTopColor:"#2e7d32"}}><h3>🌅 Morning</h3><p>8:00 – 8:30 → Assembly & Morning Circle</p><p>8:30 – 10:30 → Core Subjects (Literacy & Numeracy)</p><p>10:30 – 11:00 → Snack & Break</p></div>
-            <div className="card" style={{borderTopColor:"#ffd54f"}}><h3>☀️ Afternoon</h3><p>11:00 – 12:30 → Science, Social Studies, or ICT</p><p>12:30 – 1:30 → Lunch & Outdoor Play</p><p>1:30 – 3:00 → Creative Arts, Music, or Sports</p></div>
-            <div className="card" style={{borderTopColor:"#1b5e20"}}><h3>🌙 After School</h3><p>3:00 – 4:00 → Homework Club (Optional)</p><p>4:00 – 5:00 → Extracurricular Activities</p><p>5:00 → Dismissal</p></div>
+        return (
+          <div>
+            <h2 className="section-title">Academics</h2>
+            <p className="section-sub">
+              A well-rounded curriculum designed to inspire curiosity and a love for learning.
+            </p>
+
+            <div className="cards-grid">
+              {programs.map((p, i) => (
+                <div className={`card acc-${ACCENTS[i % ACCENTS.length]}`} key={i}>
+                  <div className="card-emoji">{p.emoji}</div>
+                  <h3>{p.title}</h3>
+                  <p>{p.desc}</p>
+                  <div className="tag-list">
+                    {p.tags.map((t, j) => (
+                      <span className="tag" key={j}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="section-title" style={{ marginTop: "1rem" }}>
+              Sample Daily Schedule
+            </h2>
+            <p className="section-sub">A balanced day of learning, play, and rest.</p>
+            <div className="cards-grid">
+              <div className="card acc-gold">
+                <h3>🌅 Morning</h3>
+                <p>8:00 – 8:30 → Assembly &amp; Morning Circle</p>
+                <p>8:30 – 10:30 → Core Subjects (Literacy &amp; Numeracy)</p>
+                <p>10:30 – 11:00 → Snack &amp; Break</p>
+              </div>
+              <div className="card acc-teal">
+                <h3>☀️ Afternoon</h3>
+                <p>11:00 – 12:30 → Science, Social Studies, or ICT</p>
+                <p>12:30 – 1:30 → Lunch &amp; Outdoor Play</p>
+                <p>1:30 – 3:00 → Creative Arts, Music, or Sports</p>
+              </div>
+              <div className="card acc-violet">
+                <h3>🌙 After School</h3>
+                <p>3:00 – 4:00 → Homework Club (Optional)</p>
+                <p>4:00 – 5:00 → Extracurricular Activities</p>
+                <p>5:00 → Dismissal</p>
+              </div>
+            </div>
           </div>
-        </div>;
+        );
       }
+
       function Admissions() {
-        const [submitted,setSubmitted] = useState(false);
-        const [form,setForm] = useState({name:"",email:"",phone:"",grade:""});
-        const handleChange = e => setForm({...form,[e.target.name]:e.target.value});
-        const handleSubmit = e => { e.preventDefault(); setSubmitted(true); setForm({name:"",email:"",phone:"",grade:""}); };
-        return <div><h2 className="section-title">Admissions</h2><p className="section-sub">Join the Hana Mariyam family — a simple four-step process.</p>
-          <div className="cards-grid" style={{marginBottom:"3rem"}}>{admissionSteps.map((s,i) => <div className="card" key={i} style={{borderTopColor:i%2===0?"#2e7d32":"#ffd54f"}}><div className="card-emoji" style={{fontSize:"2rem",fontWeight:"800",color:"#1b5e20"}}>{s.step}</div><h3>{s.title}</h3><p>{s.desc}</p></div>)}</div>
-          <h2 className="section-title">Enrollment Interest Form</h2><p className="section-sub">Fill out this form and our admissions team will contact you within 2 working days.</p>
-          <div className="form-card">{!submitted ? <form onSubmit={handleSubmit}>
-            <div className="form-group"><label>Parent / Guardian Name *</label><input type="text" name="name" value={form.name} onChange={handleChange} required placeholder="e.g. Abebe Kebede" /></div>
-            <div className="form-group"><label>Email Address *</label><input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="you@example.com" /></div>
-            <div className="form-group"><label>Phone Number *</label><input type="tel" name="phone" value={form.phone} onChange={handleChange} required placeholder="e.g. 0911 234 567" /></div>
-            <div className="form-group"><label>Grade of Interest *</label><input type="text" name="grade" value={form.grade} onChange={handleChange} required placeholder="e.g. KG 1, Grade 3, etc." /></div>
-            <button type="submit" className="btn btn-primary" style={{width:"100%"}}>Submit Inquiry</button>
-          </form> : <div><div className="success-msg">✅ Thank you! Your inquiry has been received. Our admissions team will contact you soon.</div><button className="btn btn-outline" style={{marginTop:"1.5rem",color:"#1b5e20",borderColor:"#1b5e20"}} onClick={() => setSubmitted(false)}>Submit Another Inquiry</button></div>}</div>
-        </div>;
-      }
-      function Gallery() {
-        return <div><h2 className="section-title">Gallery</h2><p className="section-sub">A glimpse into life at Hana Mariyam School, Sonso.</p>
-          <div className="gallery-grid">{galleryItems.map((item,i) => <div className="gallery-item" key={i}><div className="emoji">{item.emoji}</div><p>{item.label}</p></div>)}</div>
-          <div className="card" style={{marginTop:"2rem",textAlign:"center",borderTopColor:"#2e7d32"}}><p style={{fontSize:"1.1rem",fontWeight:"600",color:"#1b5e20"}}>📸 Visit our campus in Sonso to see more! Call {PHONE} to schedule a tour.</p></div>
-        </div>;
-      }
-      function Contact() {
-        const [submitted,setSubmitted] = useState(false);
-        const [form,setForm] = useState({name:"",email:"",message:""});
-        const handleChange = e => setForm({...form,[e.target.name]:e.target.value});
-        const handleSubmit = e => { e.preventDefault(); setSubmitted(true); setForm({name:"",email:"",message:""}); };
-        return <div><h2 className="section-title">Contact Us</h2><p className="section-sub">We would love to hear from you. Reach out to us in Sonso.</p>
-          <div className="contact-grid">
-            <div className="contact-item"><div className="icon">📍</div><h4>Address</h4><p>Hana Mariyam Kindergarten & Primary School<br />Sonso, Ethiopia</p></div>
-            <div className="contact-item"><div className="icon">📞</div><h4>Phone</h4><p>{PHONE}</p></div>
-            <div className="contact-item"><div className="icon">✉️</div><h4>Email</h4><p>{EMAIL}</p></div>
-            <div className="contact-item"><div className="icon">🕒</div><h4>Office Hours</h4><p>Mon – Fri: 8:00 AM – 5:00 PM<br />Sat: 8:00 AM – 12:00 PM</p></div>
+        const [submitted, setSubmitted] = useState(false);
+        const [form, setForm] = useState({ name: "", email: "", phone: "", grade: "" });
+
+        const handleChange = (e) => {
+          setForm({ ...form, [e.target.name]: e.target.value });
+        };
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          setSubmitted(true);
+          setForm({ name: "", email: "", phone: "", grade: "" });
+        };
+
+        return (
+          <div>
+            <h2 className="section-title">Admissions</h2>
+            <p className="section-sub">
+              Join the Hana Mariyam family — a simple four-step process.
+            </p>
+
+            <div className="cards-grid">
+              {admissionSteps.map((s, i) => (
+                <div className={`card acc-${ACCENTS[i % ACCENTS.length]}`} key={i}>
+                  <div
+                    className="card-emoji"
+                    style={{ fontSize: "1.9rem", fontWeight: "800" }}
+                  >
+                    {s.step}
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="section-title">Enrollment Interest Form</h2>
+            <p className="section-sub">
+              Fill out this form and our admissions team will contact you within 2 working days.
+            </p>
+
+            <div className="form-card">
+              {!submitted ? (
+                <form onSubmit={handleSubmit}>
+                  <div className="form-group">
+                    <label>Parent / Guardian Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={form.name}
+                      onChange={handleChange}
+                      required
+                      placeholder="e.g. Abebe Kebede"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Email Address *</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Phone Number *</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={form.phone}
+                      onChange={handleChange}
+                      required
+                      placeholder="e.g. 0911 234 567"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Grade of Interest *</label>
+                    <input
+                      type="text"
+                      name="grade"
+                      value={form.grade}
+                      onChange={handleChange}
+                      required
+                      placeholder="e.g. KG 1, Grade 3, etc."
+                    />
+                  </div>
+                  <button type="submit" className="btn btn-primary" style={{ width: "100%" }}>
+                    Submit Inquiry
+                  </button>
+                </form>
+              ) : (
+                <div>
+                  <div className="success-msg">
+                    ✅ Thank you! Your inquiry has been received. Our admissions team will contact you soon.
+                  </div>
+                  <button
+                    className="btn btn-outline"
+                    style={{ marginTop: "1.5rem" }}
+                    onClick={() => setSubmitted(false)}
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
-          <h2 className="section-title">Send Us a Message</h2><p className="section-sub">Fill out the form below and we will get back to you shortly.</p>
-          <div className="form-card">{!submitted ? <form onSubmit={handleSubmit}>
-            <div className="form-group"><label>Your Name *</label><input type="text" name="name" value={form.name} onChange={handleChange} required placeholder="Your full name" /></div>
-            <div className="form-group"><label>Email Address *</label><input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="you@example.com" /></div>
-            <div className="form-group"><label>Message *</label><textarea name="message" rows="5" value={form.message} onChange={handleChange} required placeholder="How can we help you?"></textarea></div>
-            <button type="submit" className="btn btn-primary" style={{width:"100%"}}>Send Message</button>
-          </form> : <div><div className="success-msg">✅ Thank you! Your message has been sent. We will reply to {EMAIL} soon.</div><button className="btn btn-outline" style={{marginTop:"1.5rem",color:"#1b5e20",borderColor:"#1b5e20"}} onClick={() => setSubmitted(false)}>Send Another Message</button></div>}</div>
-        </div>;
+        );
       }
+
+      function Gallery() {
+        return (
+          <div>
+            <h2 className="section-title">Gallery</h2>
+            <p className="section-sub">
+              A glimpse into life at Hana Mariyam School, Sonso.
+            </p>
+
+            <div className="gallery-grid">
+              {galleryItems.map((item, i) => (
+                <div className="gallery-item" key={i}>
+                  <div className="emoji">{item.emoji}</div>
+                  <p>{item.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="card acc-gold" style={{ textAlign: "center" }}>
+              <p style={{ fontSize: "1.05rem", fontWeight: "700", color: "var(--text)" }}>
+                📸 Visit our campus in Sonso to see more! Call {PHONE} to schedule a tour.
+              </p>
+            </div>
+          </div>
+        );
+      }
+
+      function Contact() {
+        const [submitted, setSubmitted] = useState(false);
+        const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+        const handleChange = (e) => {
+          setForm({ ...form, [e.target.name]: e.target.value });
+        };
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          setSubmitted(true);
+          setForm({ name: "", email: "", message: "" });
+        };
+
+        return (
+          <div>
+            <h2 className="section-title">Contact Us</h2>
+            <p className="section-sub">
+              We would love to hear from you. Reach out to us in Sonso.
+            </p>
+
+            <div className="contact-grid">
+              <div className="contact-item">
+                <div className="icon">📍</div>
+                <h4>Address</h4>
+                <p>Hana Mariyam Kindergarten &amp; Primary School<br />Sonso, Ethiopia</p>
+              </div>
+              <div className="contact-item">
+                <div className="icon">📞</div>
+                <h4>Phone</h4>
+                <p>{PHONE}</p>
+              </div>
+              <div className="contact-item">
+                <div className="icon">✉️</div>
+                <h4>Email</h4>
+                <p>{EMAIL}</p>
+              </div>
+              <div className="contact-item">
+                <div className="icon">🕒</div>
+                <h4>Office Hours</h4>
+                <p>Mon – Fri: 8:00 AM – 5:00 PM<br />Sat: 8:00 AM – 12:00 PM</p>
+              </div>
+            </div>
+
+            <h2 className="section-title">Send Us a Message</h2>
+            <p className="section-sub">
+              Fill out the form below and we will get back to you shortly.
+            </p>
+
+            <div className="form-card">
+              {!submitted ? (
+                <form onSubmit={handleSubmit}>
+                  <div className="form-group">
+                    <label>Your Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={form.name}
+                      onChange={handleChange}
+                      required
+                      placeholder="Your full name"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Email Address *</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Message *</label>
+                    <textarea
+                      name="message"
+                      rows="5"
+                      value={form.message}
+                      onChange={handleChange}
+                      required
+                      placeholder="How can we help you?"
+                    ></textarea>
+                  </div>
+                  <button type="submit" className="btn btn-primary" style={{ width: "100%" }}>
+                    Send Message
+                  </button>
+                </form>
+              ) : (
+                <div>
+                  <div className="success-msg">
+                    ✅ Thank you! Your message has been sent. We will reply to {EMAIL} soon.
+                  </div>
+                  <button
+                    className="btn btn-outline"
+                    style={{ marginTop: "1.5rem" }}
+                    onClick={() => setSubmitted(false)}
+                  >
+                    Send Another Message
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      }
+
       function Footer() {
-        return <footer className="footer"><p><strong>Hana Mariyam Kindergarten & Primary School</strong> — Sonso, Ethiopia</p><p>📞 {PHONE} &nbsp;|&nbsp; ✉️ {EMAIL}</p><p style={{marginTop:".5rem",opacity:.8,fontSize:".85rem"}}>© {new Date().getFullYear()} Hana Mariyam School. All rights reserved. | Nurturing Hearts, Building Futures.</p></footer>;
+        return (
+          <footer className="footer">
+            <p>
+              <strong>Hana Mariyam Kindergarten &amp; Primary School</strong> — Sonso, Ethiopia
+            </p>
+            <p className="footer-contact">
+              📞 {PHONE} &nbsp;|&nbsp; ✉️ {EMAIL}
+            </p>
+            <p style={{ marginTop: "0.6rem", opacity: 0.75, fontSize: "0.85rem" }}>
+              © {new Date().getFullYear()} Hana Mariyam School. All rights reserved. |
+              Nurturing Hearts, Building Futures.
+            </p>
+          </footer>
+        );
       }
+
       function App() {
-        const [activePage,setActivePage] = useState("home");
-        useEffect(() => { window.scrollTo({top:0,behavior:"smooth"}); },[activePage]);
+        const [activePage, setActivePage] = useState("home");
+
+        useEffect(() => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, [activePage]);
+
         const renderPage = () => {
-          switch(activePage) {
-            case "home": return <Home setActivePage={setActivePage} />;
-            case "academics": return <Academics />;
-            case "admissions": return <Admissions />;
-            case "gallery": return <Gallery />;
-            case "contact": return <Contact />;
-            default: return <Home setActivePage={setActivePage} />;
+          switch (activePage) {
+            case "home":
+              return <Home setActivePage={setActivePage} />;
+            case "academics":
+              return <Academics />;
+            case "admissions":
+              return <Admissions />;
+            case "gallery":
+              return <Gallery />;
+            case "contact":
+              return <Contact />;
+            default:
+              return <Home setActivePage={setActivePage} />;
           }
         };
-        return <div className="app"><Navbar activePage={activePage} setActivePage={setActivePage} /><main className="main-content">{renderPage()}</main><Footer /></div>;
+
+        return (
+          <div className="app">
+            <AnnouncementBar />
+            <Navbar activePage={activePage} setActivePage={setActivePage} />
+            <main className="main-content">{renderPage()}</main>
+            <Footer />
+          </div>
+        );
       }
+
       const root = ReactDOM.createRoot(document.getElementById("root"));
       root.render(<App />);
     </script>
   </body>
-</html>
+  </html>
