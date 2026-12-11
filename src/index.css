@@ -1,0 +1,9 @@
+/* Add this to the Navbar section of your index.css */
+.nav-logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-gold);
+  background-color: white;
+}
